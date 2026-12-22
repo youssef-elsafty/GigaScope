@@ -8,6 +8,8 @@ Built by a team for the **NASA International Space Apps Challenge 2025**. My par
 
 **Live viewer:** https://youssef-elsafty.github.io/GigaScope/
 
+[![Carina Nebula in the GigaScope viewer](docs/viewer.jpg)](https://youssef-elsafty.github.io/GigaScope/)
+
 ## How it works
 
 1. `process_images.py` cuts each large image into a pyramid of small tiles (the Deep Zoom Image format).
