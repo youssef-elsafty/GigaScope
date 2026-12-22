@@ -3,7 +3,9 @@ Django settings for dzi_project project.
 """
 
 from pathlib import Path
-import os # <<< تمت إضافته لتحديد المسارات بشكل أفضل
+import os
+
+from django.core.management.utils import get_random_secret_key
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -13,8 +15,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# Use environment variable in production, fallback to default for development
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-g()53i=1+@(mi0vo=**2nr!+$+ddw^^kk=^mj7y07ma&$*7h7^')
+# Set SECRET_KEY in production. Without it a new key is generated on every start.
+SECRET_KEY = os.environ.get('SECRET_KEY') or get_random_secret_key()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Use environment variable in production, fallback to True for development
@@ -32,11 +34,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'corsheaders',
     'rest_framework',
     'api',
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -144,5 +148,9 @@ REST_FRAMEWORK = {
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
+
+# The API is public and read-only, so any frontend may call it.
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_METHODS = ['GET', 'OPTIONS']
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

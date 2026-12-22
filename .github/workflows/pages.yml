@@ -1,0 +1,43 @@
+name: viewer
+
+# Publishes the static viewer to GitHub Pages. The tiles live in Git LFS and use the
+# account's LFS bandwidth, so this runs only when the viewer or the images change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - data.json
+      - deepzoom_output/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - run: |
+          mkdir site
+          cp index.html data.json site/
+          cp -r deepzoom_output site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

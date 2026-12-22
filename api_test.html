@@ -141,7 +141,7 @@
             imageList.innerHTML = images.map((image, index) => `
                 <div class="image-card" onclick="loadImage(${index})" data-index="${index}">
                     <strong>${image.title}</strong><br>
-                    <small>ID: ${image.id}</small>
+                    <small>${image.url}</small>
                 </div>
             `).join('');
         }
@@ -151,7 +151,7 @@
             if (!viewer || !images[index]) return;
 
             const image = images[index];
-            const dzi_url = `${baseUrl}${image.url}`;
+            const dzi_url = `${baseUrl}/${image.url}`;
 
             console.log(`Loading image: ${image.title}`);
             console.log(`DZI URL: ${dzi_url}`);
